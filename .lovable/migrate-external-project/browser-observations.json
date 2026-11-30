@@ -1,0 +1,122 @@
+[
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "trigger": "wheel to features",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/desktop-features.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "trigger": "wheel to games",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/desktop-games.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "trigger": "wheel to modes",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/desktop-modes.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "trigger": "wheel to edubot",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/desktop-edubot.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "trigger": "wheel to requirements",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/desktop-requirements.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "trigger": "wheel to security-note",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/desktop-security-note.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trigger": "wheel to features",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/phone-features.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trigger": "wheel to games",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/phone-games.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trigger": "wheel to modes",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/phone-modes.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trigger": "wheel to edubot",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/phone-edubot.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trigger": "wheel to requirements",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/phone-requirements.png"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trigger": "wheel to security-note",
+    "result": true,
+    "screenshot": "/tmp/browser/eduplay-import/phone-security-note.png"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "src/routes/index.tsx",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None; /khaosat and /danhgia added per user request."
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle/migrations/0000_create_eduplay_survey_storage.sql",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "records",
+    "source": "survey_responses",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request existing CSV/JSON after preview"
+  },
+  {
+    "capability": "auth identities",
+    "source": "No app sign-in UI or auth-owned records detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "authorization",
+    "source": "Survey raw responses private; summary aggregated",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Logo asset pointer and seven bundled screenshots",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "external providers",
+    "source": "eduplaypage.ai.studio embed; GitHub releases; social/legal links",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "sitemap.xml and survey server functions",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "callbacks",
+    "source": "No callbacks detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "webhooks",
+    "source": "No webhooks detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "schedules",
+    "source": "No schedules detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "secrets",
+    "source": "Old runtime database migration URL",
+    "outcome": "replace",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "cutover",
+    "source": "Canonical and sitemap currently point at original domain",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Set final domain when publishing"
+  },
+  {
+    "capability": "verification",
+    "source": "Desktop and phone homepage; survey storage functions",
+    "outcome": "pending",
+    "status": "verified",
+    "next_action": "None; real form submission and public UI readback passed; test row removed; 12 unit tests passed."
+  }
+]

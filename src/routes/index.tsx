@@ -1,10 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 // Tailwind safelist (keep classes generated for dynamic color tokens):
 // bg-brand-purple bg-brand-orange bg-brand-pink bg-brand-green bg-brand-yellow
 // text-brand-purple text-brand-orange text-brand-pink text-brand-green text-brand-yellow
 // bg-brand-purple/10 bg-brand-orange/10 bg-brand-pink/10 bg-brand-green/10
 // bg-brand-purple/15 bg-brand-orange/15 bg-brand-pink/15 bg-brand-green/15
-import logo from "@/assets/eduplay-logo.ico";
+import logo from "@/assets/eduplay-icon.png";
 
 const DOWNLOAD_URL =
   "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0/EduPlay-Studio-v1.0.0-Setup.exe";
@@ -31,11 +32,11 @@ export const Route = createFileRoute("/")({
         content: "Tải EduPlay Studio — ứng dụng tạo trò chơi giáo dục tương tác trên desktop, có AI Edubot hỗ trợ, xuất web hoặc nhúng PowerPoint.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://eduplay-home.lovable.app/" },
+      { property: "og:url", content: "https://eduplay-studio.io.vn/" },
       { property: "og:site_name", content: "EduPlay Studio" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://eduplay-home.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://eduplay-studio.io.vn/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -53,7 +54,7 @@ export const Route = createFileRoute("/")({
           },
           description:
             "Ứng dụng tạo trò chơi giáo dục tương tác trên desktop, tích hợp AI Edubot, hỗ trợ xuất web và nhúng vào PowerPoint.",
-          url: "https://eduplay-home.lovable.app/",
+          url: "https://eduplay-studio.io.vn/",
           downloadUrl:
             "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0/EduPlay-Studio-v1.0.0-Setup.exe",
         }),
@@ -71,6 +72,7 @@ function Home() {
       <Trusted />
       <Showcase />
       <Features />
+      <FormulaFeature />
       <GameTypes />
       <QuestionTypes />
       <ExportModes />
@@ -89,10 +91,10 @@ function Nav() {
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/60">
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src={logo} alt="EduPlay Studio" className="h-9 w-9" />
+          <img src={logo.url} alt="EduPlay Studio" className="h-9 w-9" />
           <span className="font-display font-bold tracking-tight">EDUPLAY STUDIO</span>
         </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+        <nav className="hidden xl:flex items-center gap-4 text-sm text-muted-foreground">
           <a href="#features" className="hover:text-foreground transition">Tính năng</a>
           <a href="#games" className="hover:text-foreground transition">Thể loại game</a>
           <a href="#modes" className="hover:text-foreground transition">Chế độ</a>
@@ -103,11 +105,15 @@ function Nav() {
         </nav>
         <a
           href={DOWNLOAD_URL}
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-white px-4 py-2 text-sm font-semibold shadow-glow hover:opacity-95 transition"
+          className="inline-flex items-center gap-2 rounded-full bg-gradient-brand text-primary-foreground px-4 py-2 text-sm font-semibold shadow-glow hover:opacity-95 transition"
         >
           Tải xuống
         </a>
       </div>
+      <nav aria-label="Phản hồi người dùng" className="mx-auto max-w-7xl px-6 pb-2 flex gap-2">
+        <Button asChild size="sm" variant="ghost"><Link to="/khaosat">Khảo sát người dùng</Link></Button>
+        <Button asChild size="sm" variant="ghost"><Link to="/danhgia">Đánh giá & đề xuất</Link></Button>
+      </nav>
     </header>
   );
 }
@@ -132,16 +138,16 @@ function Hero() {
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-xl">
             Studio desktop tất cả trong một để tạo trò chơi giáo dục tương tác — chạy ngay trên
-            máy bạn, có AI Edubot chuyên sâu, xuất trực tiếp lên web hoặc nhúng vào PowerPoint.
+            máy bạn, có AI Edubot chuyên sâu, soạn công thức Toán/Hóa trực quan, xuất trực tiếp lên web hoặc nhúng vào PowerPoint.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={DOWNLOAD_URL}
-              className="group inline-flex items-center gap-3 rounded-full bg-gradient-brand text-white px-6 py-3.5 font-semibold shadow-glow hover:scale-[1.02] transition"
+              className="group inline-flex items-center gap-3 rounded-full bg-gradient-brand text-primary-foreground px-6 py-3.5 font-semibold shadow-glow hover:scale-[1.02] transition"
             >
               <DownloadIcon className="h-5 w-5" />
               Tải EduPlay Studio
-              <span className="text-xs opacity-80 font-normal border-l border-white/30 pl-3">Windows • 1GB+</span>
+              <span className="text-xs opacity-80 font-normal border-l border-card/30 pl-3">Windows • 1GB+</span>
             </a>
             <a
               href={GITHUB_URL}
@@ -169,7 +175,7 @@ function Hero() {
             <div className="p-8">
                 <div className="text-center">
                   <div className="inline-flex items-center gap-3 mb-3">
-                    <img src={logo} alt="" className="h-14 w-14" />
+                    <img src={logo.url} alt="" className="h-14 w-14" />
                     <span className="font-display font-bold text-2xl">EduPlay Studio</span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">Learn. Create. Play.</p>
@@ -199,9 +205,9 @@ function MockTile({ color, label, cta, icon }: { color: "purple" | "green" | "or
   const bg = color === "purple" ? "bg-brand-purple" : color === "green" ? "bg-brand-green" : "bg-brand-orange";
   return (
     <div className="rounded-2xl bg-card border border-border p-4 text-center shadow-card-soft">
-      <div className={`mx-auto h-10 w-10 rounded-xl ${bg} text-white grid place-items-center text-xl font-bold`}>{icon}</div>
+      <div className={`mx-auto h-10 w-10 rounded-xl ${bg} text-primary-foreground grid place-items-center text-xl font-bold`}>{icon}</div>
       <div className="mt-2 text-xs font-bold">{label}</div>
-      <div className={`mt-3 rounded-lg ${bg} text-white text-[10px] font-semibold py-1.5`}>{cta}</div>
+      <div className={`mt-3 rounded-lg ${bg} text-primary-foreground text-[10px] font-semibold py-1.5`}>{cta}</div>
     </div>
   );
 }
@@ -283,6 +289,42 @@ function Features() {
   );
 }
 
+function FormulaFeature() {
+  const demos: { label: string; formula: React.ReactNode }[] = [
+    { label: "Toán học", formula: <>x<sup>2</sup> + 2x + 1 = (x + 1)<sup>2</sup></> },
+    { label: "Hóa học", formula: <>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</> },
+    { label: "Toán học", formula: <>√(a<sup>2</sup> + b<sup>2</sup>) = c</> },
+    { label: "Hóa học", formula: <>CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</> },
+    { label: "Toán học", formula: <>a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></> },
+    { label: "Hóa học", formula: <>Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub></> },
+  ];
+  return <section id="formulas" className="border-y border-border bg-secondary/50">
+    <div className="mx-auto max-w-7xl px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span className="text-xs font-semibold text-primary uppercase">Tính năng mới · Toán học & Hóa học</span>
+        <h2 className="mt-4 text-3xl sm:text-4xl font-bold">Soạn công thức dễ dàng <span className="text-gradient-brand">như trong Word</span></h2>
+        <p className="mt-4 text-muted-foreground leading-relaxed">EduPlay Studio đã tích hợp công thức toán học và hóa học trực quan. Đưa công thức vào câu hỏi, bài tập và trò chơi dễ dàng, với ký hiệu trình bày rõ ràng.</p>
+      </div>
+      <div className="min-w-0">
+        <div className="formula-marquee" aria-label="Demo công thức Toán học và Hóa học">
+          <div className="formula-marquee-track">
+            {[0, 1].map((half) => (
+              <div className="formula-marquee-half" key={half} aria-hidden={half === 1}>
+                {demos.map((d, i) => (
+                  <div className="formula-card" key={i}>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{d.label}</p>
+                    <p className="feedback-formula break-words">{d.formula}</p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub: string }) {
   return (
     <div className="max-w-3xl">
@@ -326,7 +368,7 @@ function GameTypes() {
             <div key={g.name} className="group relative rounded-3xl overflow-hidden border border-border bg-card shadow-card-soft hover:shadow-float transition">
               <div className={`h-40 bg-gradient-to-br ${g.color} relative grid place-items-center`}>
                 <span className="text-7xl drop-shadow-lg group-hover:scale-110 transition-transform">{g.icon}</span>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,white_0%,transparent_40%)] opacity-30" />
+                <div className="absolute inset-0 bg-highlight-soft opacity-30" />
               </div>
               <div className="p-6">
                 <div className="text-xs font-semibold text-brand-purple">{g.tag}</div>
@@ -446,7 +488,7 @@ function Edubot() {
     { t: "Tư vấn dạng bài phù hợp", d: "Đề xuất thể loại game và dạng câu hỏi phù hợp lứa tuổi." },
   ];
   return (
-    <section id="edubot" className="relative py-24 bg-gradient-to-b from-transparent via-brand-purple/5 to-transparent">
+    <section id="edubot" className="relative overflow-hidden py-24 bg-gradient-to-b from-transparent via-brand-purple/5 to-transparent">
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
         <div>
           <div className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-brand-purple uppercase tracking-wider">AI Trợ giảng</div>
@@ -460,7 +502,7 @@ function Edubot() {
           <div className="mt-8 space-y-3">
             {skills.map((s) => (
               <div key={s.t} className="flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-card-soft">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-brand text-white grid place-items-center font-bold">E</div>
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-brand text-primary-foreground grid place-items-center font-bold">E</div>
                 <div>
                   <div className="font-semibold">{s.t}</div>
                   <div className="text-sm text-muted-foreground">{s.d}</div>
@@ -475,7 +517,7 @@ function Edubot() {
           <div className="relative rounded-3xl bg-card border border-border shadow-float overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-gradient-to-r from-brand-purple/10 to-brand-pink/10">
               <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-gradient-brand grid place-items-center text-white font-bold">E</div>
+                <div className="h-9 w-9 rounded-xl bg-gradient-brand grid place-items-center text-primary-foreground font-bold">E</div>
                 <div>
                   <div className="font-display font-bold">EDUBOT</div>
                   <div className="text-[10px] text-brand-green">● Online</div>
@@ -492,7 +534,7 @@ function Edubot() {
                 Xin chào! Mình là Edubot 👋 Mình có thể tạo trò chơi giáo dục,
                 sinh câu hỏi và gợi ý cải thiện nội dung. Bạn cần gì hôm nay?
               </div>
-              <div className="ml-auto max-w-[75%] rounded-2xl rounded-tr-sm bg-gradient-brand text-white p-4 text-sm">
+              <div className="ml-auto max-w-[75%] rounded-2xl rounded-tr-sm bg-gradient-brand text-primary-foreground p-4 text-sm">
                 Tạo 10 câu trắc nghiệm về hệ mặt trời cho lớp 5.
               </div>
               <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary p-4 text-sm">
@@ -503,7 +545,7 @@ function Edubot() {
               <div className="flex items-center gap-2 rounded-full bg-secondary px-4 py-3 text-sm text-muted-foreground">
                 <span>📎</span>
                 <span className="flex-1">Nhập yêu cầu cho Edubot…</span>
-                <span className="h-8 w-8 rounded-full bg-gradient-brand grid place-items-center text-white">→</span>
+                <span className="h-8 w-8 rounded-full bg-gradient-brand grid place-items-center text-primary-foreground">→</span>
               </div>
             </div>
           </div>
@@ -544,11 +586,11 @@ function SystemReq() {
 
 function ReqCard({ title, rows, accent, featured }: { title: string; rows: string[][]; accent: string; featured?: boolean }) {
   return (
-    <div className={`relative rounded-3xl border p-8 shadow-card-soft ${featured ? "border-transparent bg-gradient-brand text-white" : "border-border bg-card"}`}>
-      <div className={`inline-flex text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${featured ? "bg-white/20" : `text-${accent} bg-${accent}/10`}`}>{title}</div>
-      <div className="mt-6 divide-y divide-white/15">
+    <div className={`relative rounded-3xl border p-8 shadow-card-soft ${featured ? "border-transparent bg-gradient-brand text-primary-foreground" : "border-border bg-card"}`}>
+      <div className={`inline-flex text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${featured ? "bg-card/20" : `text-${accent} bg-${accent}/10`}`}>{title}</div>
+      <div className="mt-6 divide-y divide-card/15">
         {rows.map(([k, v]) => (
-          <div key={k} className={`py-4 grid grid-cols-3 gap-4 text-sm ${featured ? "divide-white/15" : ""}`}>
+          <div key={k} className={`py-4 grid grid-cols-3 gap-4 text-sm ${featured ? "divide-card/15" : ""}`}>
             <div className={`font-semibold ${featured ? "opacity-90" : ""}`}>{k}</div>
             <div className={`col-span-2 ${featured ? "opacity-95" : "text-muted-foreground"}`}>{v}</div>
           </div>
@@ -597,37 +639,37 @@ function SecurityNote() {
 function DownloadCTA() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-24">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-brand p-10 sm:p-14 text-white shadow-glow">
-        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,white,transparent_40%)]" />
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-brand p-10 sm:p-14 text-primary-foreground shadow-glow">
+        <div className="absolute inset-0 opacity-30 bg-highlight-soft" />
         <div className="relative grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <div className="inline-flex rounded-full bg-white/20 backdrop-blur px-3 py-1 text-xs font-semibold uppercase tracking-wider">v1.0.0</div>
+            <div className="inline-flex rounded-full bg-card/20 backdrop-blur px-3 py-1 text-xs font-semibold uppercase tracking-wider">v1.0.0</div>
             <h2 className="mt-4 text-4xl sm:text-5xl font-bold leading-tight">
               Sẵn sàng biến bài giảng thành cuộc chơi?
             </h2>
-            <p className="mt-4 text-white/90 max-w-xl">
+            <p className="mt-4 text-primary-foreground/90 max-w-xl">
               Tải EduPlay Studio ngay hôm nay — miễn phí cho mục đích phi thương mại.
               Bắt đầu tạo trò chơi giáo dục đầu tiên trong vài phút.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={DOWNLOAD_URL} className="inline-flex items-center gap-2 rounded-full bg-white text-brand-purple px-6 py-3.5 font-semibold hover:scale-[1.02] transition">
+              <a href={DOWNLOAD_URL} className="inline-flex items-center gap-2 rounded-full bg-card text-brand-purple px-6 py-3.5 font-semibold hover:scale-[1.02] transition">
                 <DownloadIcon className="h-5 w-5" /> Tải Windows Installer
               </a>
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-semibold hover:bg-white/10 transition">
+              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-card/40 px-6 py-3.5 font-semibold hover:bg-card/10 transition">
                 <GithubIcon className="h-5 w-5" /> Xem tất cả phiên bản
               </a>
             </div>
           </div>
           <div className="relative hidden lg:block">
-            <div className="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-6">
+            <div className="rounded-3xl bg-card/10 backdrop-blur-xl border border-card/20 p-6">
               <div className="flex items-center gap-3">
-                <img src={logo} alt="" className="h-12 w-12 rounded-xl bg-white/90 p-1.5" />
+                <img src={logo.url} alt="" className="h-12 w-12 rounded-xl bg-card/90 p-1.5" />
                 <div>
                   <div className="font-display font-bold text-lg">EduPlay-Studio-v1.0.0-Setup.exe</div>
-                  <div className="text-sm text-white/80">Windows • ~ vài trăm MB</div>
+                  <div className="text-sm text-primary-foreground/80">Windows • ~ vài trăm MB</div>
                 </div>
               </div>
-              <div className="mt-6 space-y-2 text-sm text-white/90">
+              <div className="mt-6 space-y-2 text-sm text-primary-foreground/90">
                 <div className="flex justify-between"><span>Phiên bản</span><span className="font-semibold">v1.0.0</span></div>
                 <div className="flex justify-between"><span>Nền tảng</span><span className="font-semibold">Windows 10/11</span></div>
                 <div className="flex justify-between"><span>Giấy phép</span><span className="font-semibold">PolyForm NC 1.0</span></div>
@@ -646,7 +688,7 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
-            <img src={logo} alt="" className="h-9 w-9" />
+            <img src={logo.url} alt="" className="h-9 w-9" />
             <span className="font-display font-bold tracking-tight">EDUPLAY STUDIO</span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-md">
@@ -678,7 +720,7 @@ function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-7xl px-6 py-5 text-xs text-muted-foreground flex flex-wrap justify-between gap-2">
-          <span>© {new Date().getFullYear()} EduPlay Team. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} EduPlay Studio — Fumiko (Kuro). All rights reserved.</span>
           <span>Made with 💜 for teachers</span>
         </div>
       </div>
