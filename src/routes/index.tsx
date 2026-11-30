@@ -91,7 +91,7 @@ function Nav() {
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/60">
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src={logo.url} alt="EduPlay Studio" className="h-9 w-9" />
+          <img src={logo} alt="EduPlay Studio" className="h-9 w-9" />
           <span className="font-display font-bold tracking-tight">EDUPLAY STUDIO</span>
         </a>
         <nav className="hidden xl:flex items-center gap-4 text-sm text-muted-foreground">
@@ -175,7 +175,7 @@ function Hero() {
             <div className="p-8">
                 <div className="text-center">
                   <div className="inline-flex items-center gap-3 mb-3">
-                    <img src={logo.url} alt="" className="h-14 w-14" />
+                    <img src={logo} alt="" className="h-14 w-14" />
                     <span className="font-display font-bold text-2xl">EduPlay Studio</span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">Learn. Create. Play.</p>
@@ -663,7 +663,7 @@ function DownloadCTA() {
           <div className="relative hidden lg:block">
             <div className="rounded-3xl bg-card/10 backdrop-blur-xl border border-card/20 p-6">
               <div className="flex items-center gap-3">
-                <img src={logo.url} alt="" className="h-12 w-12 rounded-xl bg-card/90 p-1.5" />
+                <img src={logo} alt="" className="h-12 w-12 rounded-xl bg-card/90 p-1.5" />
                 <div>
                   <div className="font-display font-bold text-lg">EduPlay-Studio-v1.0.0-Setup.exe</div>
                   <div className="text-sm text-primary-foreground/80">Windows • ~ vài trăm MB</div>
@@ -688,7 +688,7 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14 grid md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
-            <img src={logo.url} alt="" className="h-9 w-9" />
+            <img src={logo} alt="" className="h-9 w-9" />
             <span className="font-display font-bold tracking-tight">EDUPLAY STUDIO</span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground max-w-md">

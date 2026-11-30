@@ -31,6 +31,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# local scratch
+# Secrets (khong commit)
 .env
-*.log
+.env.*
