@@ -22,6 +22,10 @@
       ]
     }
   ],
+  "vars": {
+    "SUPABASE_URL": "https://c--66507712-ce8a-4ed9-bf7a-092af551e674-prod.lovable.cloud",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_VcQaZNkikyIrycZ3tHLj1Q_4dOJRDln"
+  },
   "observability": {
     "enabled": false
   }

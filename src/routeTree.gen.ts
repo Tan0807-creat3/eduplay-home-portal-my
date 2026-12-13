@@ -10,13 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteImport } from './routes/$lang'
 import { Route as DanhgiaRouteImport } from './routes/danhgia'
 import { Route as KhaosatRouteImport } from './routes/khaosat'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangDanhgiaRouteImport } from './routes/$lang.danhgia'
+import { Route as LangKhaosatRouteImport } from './routes/$lang.khaosat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangRoute = LangRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DanhgiaRoute = DanhgiaRouteImport.update({
@@ -34,36 +43,87 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangDanhgiaRoute = LangDanhgiaRouteImport.update({
+  id: '/danhgia',
+  path: '/danhgia',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangKhaosatRoute = LangKhaosatRouteImport.update({
+  id: '/khaosat',
+  path: '/khaosat',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
   '/danhgia': typeof DanhgiaRoute
   '/khaosat': typeof KhaosatRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/$lang/danhgia': typeof LangDanhgiaRoute
+  '/$lang/khaosat': typeof LangKhaosatRoute
+  '/$lang/': typeof LangIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/danhgia': typeof DanhgiaRoute
   '/khaosat': typeof KhaosatRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/$lang/danhgia': typeof LangDanhgiaRoute
+  '/$lang/khaosat': typeof LangKhaosatRoute
+  '/$lang': typeof LangIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
   '/danhgia': typeof DanhgiaRoute
   '/khaosat': typeof KhaosatRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/$lang/danhgia': typeof LangDanhgiaRoute
+  '/$lang/khaosat': typeof LangKhaosatRoute
+  '/$lang/': typeof LangIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/danhgia' | '/khaosat' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/danhgia'
+    | '/khaosat'
+    | '/sitemap.xml'
+    | '/$lang/danhgia'
+    | '/$lang/khaosat'
+    | '/$lang/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/danhgia' | '/khaosat' | '/sitemap.xml'
-  id: '__root__' | '/' | '/danhgia' | '/khaosat' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/danhgia'
+    | '/khaosat'
+    | '/sitemap.xml'
+    | '/$lang/danhgia'
+    | '/$lang/khaosat'
+    | '/$lang'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/danhgia'
+    | '/khaosat'
+    | '/sitemap.xml'
+    | '/$lang/danhgia'
+    | '/$lang/khaosat'
+    | '/$lang/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LangRoute: typeof LangRouteWithChildren
   DanhgiaRoute: typeof DanhgiaRoute
   KhaosatRoute: typeof KhaosatRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -76,6 +136,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/danhgia': {
@@ -99,11 +166,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/danhgia': {
+      id: '/$lang/danhgia'
+      path: '/danhgia'
+      fullPath: '/$lang/danhgia'
+      preLoaderRoute: typeof LangDanhgiaRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/khaosat': {
+      id: '/$lang/khaosat'
+      path: '/khaosat'
+      fullPath: '/$lang/khaosat'
+      preLoaderRoute: typeof LangKhaosatRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
+interface LangRouteChildren {
+  LangDanhgiaRoute: typeof LangDanhgiaRoute
+  LangKhaosatRoute: typeof LangKhaosatRoute
+  LangIndexRoute: typeof LangIndexRoute
+}
+
+const LangRouteChildren: LangRouteChildren = {
+  LangDanhgiaRoute: LangDanhgiaRoute,
+  LangKhaosatRoute: LangKhaosatRoute,
+  LangIndexRoute: LangIndexRoute,
+}
+
+const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LangRoute: LangRouteWithChildren,
   DanhgiaRoute: DanhgiaRoute,
   KhaosatRoute: KhaosatRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
