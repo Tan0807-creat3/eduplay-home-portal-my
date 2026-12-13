@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import logo from "@/assets/eduplay-icon.png";
 
 const DOWNLOAD_URL =
-  "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0/EduPlay-Studio-v1.0.0-Setup.exe";
+  "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0-release/EduPlay-Studio-1.0.0-Official-Setup.exe";
 const GITHUB_URL = "https://github.com/Tan0807-creat3/EduPlay-Studio/";
 const WIKI_URL = "https://github.com/Tan0807-creat3/EduPlay-Studio/wiki";
 
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
             "Ứng dụng tạo trò chơi giáo dục tương tác trên desktop, tích hợp AI Edubot, hỗ trợ xuất web và nhúng vào PowerPoint.",
           url: "https://eduplay-studio.io.vn/",
           downloadUrl:
-            "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0/EduPlay-Studio-v1.0.0-Setup.exe",
+            "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0-release/EduPlay-Studio-1.0.0-Official-Setup.exe",
         }),
       },
     ],
@@ -611,7 +611,7 @@ function SecurityNote() {
           <div className="flex-1">
             <h3 className="text-xl md:text-2xl font-bold">Tại sao Windows cảnh báo khi tải file?</h3>
             <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-              Khi bạn tải <code className="rounded bg-secondary px-1.5 py-0.5 text-xs font-semibold">EduPlay-Studio-v1.0.0-Setup.exe</code>,
+              Khi bạn tải <code className="rounded bg-secondary px-1.5 py-0.5 text-xs font-semibold">EduPlay-Studio-1.0.0-Official-Setup.exe</code>,
               trình duyệt hoặc Windows Defender / SmartScreen có thể hiển thị cảnh báo “không an toàn”.
               Đây là cơ chế bảo vệ mặc định của Windows đối với các file installer chưa được ký số rộng rãi (code signing) hoặc chưa tích lũy đủ uy tín tải xuống.
             </p>
@@ -619,7 +619,7 @@ function SecurityNote() {
             <div className="mt-5 rounded-2xl border border-border bg-gradient-card p-5">
               <div className="font-semibold text-sm">Cách bỏ qua cảnh báo SmartScreen</div>
               <ol className="mt-3 space-y-2 text-sm text-muted-foreground list-decimal list-inside">
-                <li>Chạy file <b>EduPlay-Studio-v1.0.0-Setup.exe</b> sau khi tải xong.</li>
+                <li>Chạy file <b>EduPlay-Studio-1.0.0-Official-Setup.exe</b> sau khi tải xong.</li>
                 <li>Khi Windows SmartScreen hiện lên, chọn <b>More info</b> (Thêm thông tin).</li>
                 <li>Nhấn <b>Run anyway</b> (Chạy bằng mọi cách) để tiếp tục cài đặt.</li>
               </ol>
@@ -665,7 +665,7 @@ function DownloadCTA() {
               <div className="flex items-center gap-3">
                 <img src={logo} alt="" className="h-12 w-12 rounded-xl bg-card/90 p-1.5" />
                 <div>
-                  <div className="font-display font-bold text-lg">EduPlay-Studio-v1.0.0-Setup.exe</div>
+                  <div className="font-display font-bold text-lg">EduPlay-Studio-1.0.0-Official-Setup.exe</div>
                   <div className="text-sm text-primary-foreground/80">Windows • ~ vài trăm MB</div>
                 </div>
               </div>
@@ -720,7 +720,7 @@ function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-7xl px-6 py-5 text-xs text-muted-foreground flex flex-wrap justify-between gap-2">
-          <span>© {new Date().getFullYear()} EduPlay Studio — Fumiko (Kuro). All rights reserved.</span>
+          <span>© {new Date().getFullYear()} EduPlay Studio — VinCat. All rights reserved.</span>
           <span>Made with 💜 for teachers</span>
         </div>
       </div>
