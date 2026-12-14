@@ -1,8 +1,8 @@
 User-agent: *
 Allow: /
 
-# EduPlay Studio — ứng dụng tạo trò chơi giáo dục
-# Từ khóa: tạo trò chơi chèn vào ppt, ứng dụng tạo trò chơi, phần mềm tạo trò chơi giáo dục,
-# game giáo dục, tạo quiz, trò chơi ôn tập, AI tạo câu hỏi, nhúng PowerPoint, EduPlay Studio
+# EduPlay Studio - ung dung tao tro choi giao duc tuong tac, nhung vao PowerPoint
+# Tu khoa: tao tro choi chen vao ppt, ung dung tao tro choi, phan mem tao tro choi giao duc,
+# game giao duc, tao quiz, tro choi on tap, AI tao cau hoi, nhung PowerPoint, EduPlay Studio
 
 Sitemap: https://eduplay-studio.io.vn/sitemap.xml

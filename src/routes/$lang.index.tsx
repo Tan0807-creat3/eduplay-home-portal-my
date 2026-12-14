@@ -17,16 +17,27 @@ export const Route = createFileRoute("/$lang/")({
         { property: "og:type", content: "website" },
         { property: "og:url", content: `${SITE}/${lang}/` },
         { property: "og:site_name", content: "EduPlay Studio" },
+        { property: "og:image", content: `${SITE}/favicon.png` },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: `${SITE}/favicon.png` },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
       ],
       links: [
         { rel: "canonical", href: `${SITE}/${lang}/` },
-        ...LANGS.filter((l) => l !== lang).map((l) => ({
-          rel: "alternate" as const,
-          href: `${SITE}/${l}/`,
-          hrefLang: l,
-        })),
-        { rel: "alternate", href: SITE + "/", hrefLang: "x-default" },
+        // hreflang phai la chu thuong trong HTML (hrefLang cua React khong duoc
+        // doi ten khi SSR, Google se bo qua -> dung key "hreflang").
+        ...LANGS.map(
+          (l) =>
+            ({
+              rel: "alternate",
+              href: `${SITE}/${l}/`,
+              hreflang: l,
+            }) as Record<string, string>,
+        ),
+        { rel: "alternate", href: `${SITE}/en/`, hreflang: "x-default" } as Record<
+          string,
+          string
+        >,
       ],
       scripts: [
         {

@@ -3,9 +3,11 @@ import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FeedbackHeader } from "@/components/feedback-header";
 import { ResultsPage } from "@/components/results-page";
-import { asLang, I18N, type Lang } from "@/i18n";
+import { asLang, I18N, LANGS, type Lang } from "@/i18n";
 import { langState } from "@/lang-state";
 import { surveySummaryOptions } from "@/lib/survey-queries";
+
+const SITE = "https://eduplay-studio.io.vn";
 
 export const Route = createFileRoute("/$lang/danhgia")({
   loader: ({ context }) => context.queryClient.ensureQueryData(surveySummaryOptions),
@@ -19,9 +21,25 @@ export const Route = createFileRoute("/$lang/danhgia")({
         { property: "og:title", content: `${t.reviews.h1} — EduPlay Studio` },
         { property: "og:description", content: t.reviews.intro },
         { property: "og:type", content: "website" },
+        { property: "og:url", content: `${SITE}/${lang}/danhgia` },
+        { property: "og:image", content: `${SITE}/favicon.png` },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "robots", content: "index, follow" },
       ],
-      links: [{ rel: "canonical", href: `https://eduplay-studio.io.vn/${lang}/danhgia` }],
+      links: [
+        { rel: "canonical", href: `${SITE}/${lang}/danhgia` },
+        ...LANGS.map(
+          (l) =>
+            ({ rel: "alternate", href: `${SITE}/${l}/danhgia`, hreflang: l }) as Record<
+              string,
+              string
+            >,
+        ),
+        { rel: "alternate", href: `${SITE}/en/danhgia`, hreflang: "x-default" } as Record<
+          string,
+          string
+        >,
+      ],
     };
   },
   component: LangResults,

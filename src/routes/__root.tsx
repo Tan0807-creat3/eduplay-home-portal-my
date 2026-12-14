@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -87,7 +88,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "EduPlay Studio" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "EduPlay Studio" },
+      { property: "og:image", content: "https://eduplay-studio.io.vn/favicon.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#6d28d9" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -107,8 +110,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // <html lang> phai khop voi ngon ngu cua trang -> tot cho SEO / hreflang
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const match = /^\/(vi|en|fr|es|de)(?:\/|$)/.exec(pathname ?? "");
+  const htmlLang = match ? match[1] : "vi";
+
   return (
-    <html lang="vi">
+    <html lang={htmlLang}>
       <head>
         <HeadContent />
       </head>
