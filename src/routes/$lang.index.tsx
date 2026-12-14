@@ -2,6 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Landing } from "@/components/landing";
 import { asLang, I18N, LANGS, type Lang } from "@/i18n";
 
+const KEYWORDS: Record<Lang, string> = {
+  vi: "tạo trò chơi chèn vào ppt, ứng dụng tạo trò chơi giáo dục, phần mềm tạo trò chơi giáo dục, game giáo dục, tạo quiz, trò chơi ôn tập, AI tạo câu hỏi, nhúng PowerPoint, EduPlay Studio",
+  en: "learning game maker, create PowerPoint games, educational quiz software, classroom game creator, AI quiz generator, embed games in PowerPoint, EduPlay Studio",
+  fr: "créateur de jeux éducatifs, créer des quiz PowerPoint, logiciel quiz salle de classe, générateur de quiz IA, jeu pédagogique, EduPlay Studio",
+  es: "creador de juegos educativos, crear juegos para PowerPoint, software de quiz para clase, generador de quiz con IA, juego pedagógico, EduPlay Studio",
+  de: "Lernspiele erstellen, Quiz für PowerPoint, Quiz-Software für Lehrkräfte, KI-Fragengenerator, Unterrichtsspiele, EduPlay Studio",
+};
+
 const SITE = "https://eduplay-studio.io.vn";
 
 export const Route = createFileRoute("/$lang/")({
@@ -12,6 +20,7 @@ export const Route = createFileRoute("/$lang/")({
       meta: [
         { title: t.meta.title },
         { name: "description", content: t.meta.desc },
+        { name: "keywords", content: KEYWORDS[lang] },
         { property: "og:title", content: t.meta.title },
         { property: "og:description", content: t.meta.desc },
         { property: "og:type", content: "website" },
