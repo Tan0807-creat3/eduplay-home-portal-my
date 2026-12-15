@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduPlay Studio</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>body{margin:0;background:#0f1222;color:#e5e7eb;font-family:"Segoe UI",system-ui,sans-serif;display:grid;place-items:center;height:100vh}.box{text-align:center}.spin{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(127,86,217,.25);border-top-color:#9f7ae8;animation:s .9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}a{color:#9f7ae8}</style>
+</head>
+<body data-page="support-app">
+<div class="box"><div class="spin"></div>
+<div style="font-size:13px;color:#9aa6b5">Loading…</div>
+<div style="margin-top:10px;font-size:12px"><a href="/en/support-app">English version</a></div>
+</div>
+<script>
+(function(){
+  var page = document.body.getAttribute('data-page');
+  function go(l){
+    var map = {index:'', support:'support', 'support-app':'support/app', 'support-addin':'support/addin', privacy:'privacy', terms:'terms'};
+    var tail = map[page] || '';
+    location.replace('/' + l + (tail ? '/' + tail : '/'));
+  }
+  var C2L = {VN:'vi', FR:'fr', ES:'es', DE:'de'};
+  function byCountry(code){ return C2L[(code||'').toUpperCase()]; }
+  function byNavLang(){
+    var ls = (navigator.languages || [navigator.language || 'en']).join(',');
+    for (var i=0;i<ls.length;i++){
+      var m = ls.slice(i).match(/^(vi|fr|es|de|en)/i);
+      if (m) return m[1].toLowerCase();
+    }
+    return null;
+  }
+  function acceptLang(){
+    // Fallback: mirror of server Accept-Language guess — reuse navigator only
+    return null;
+  }
+  var lang = null;
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://www.cloudflare.com/cdn-cgi/trace', true);
+    xhr.timeout = 2500;
+    xhr.onload = function(){
+      try {
+        var m = /loc=([A-Z]{2})/.exec(xhr.responseText);
+        lang = byCountry(m && m[1]) || byNavLang() || 'en';
+      } catch(e) { lang = byNavLang() || 'en'; }
+      go(lang);
+    };
+    xhr.onerror = xhr.ontimeout = function(){ go(byNavLang() || 'en'); };
+    xhr.send();
+  } catch(e) { go(byNavLang() || 'en'); }
+})();
+</script>
+</body>
+</html>

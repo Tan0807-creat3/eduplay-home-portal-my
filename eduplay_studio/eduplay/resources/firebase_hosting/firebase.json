@@ -1,0 +1,526 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/ppt-addin/taskpane.html",
+        "destination": "/ppt-addin/taskpane.html"
+      },
+      {
+        "source": "/ppt-addin/taskpane.js",
+        "destination": "/ppt-addin/taskpane.js"
+      },
+      {
+        "source": "/ppt-addin/content.html",
+        "destination": "/ppt-addin/content.html"
+      },
+      {
+        "source": "/ppt-addin/content.js",
+        "destination": "/ppt-addin/content.js"
+      },
+      {
+        "source": "/ppt-addin/commands.html",
+        "destination": "/ppt-addin/commands.html"
+      },
+      {
+        "source": "/ppt-addin/manifest-taskpane.xml",
+        "destination": "/ppt-addin/manifest-taskpane.xml"
+      },
+      {
+        "source": "/ppt-addin/manifest-content.xml",
+        "destination": "/ppt-addin/manifest-content.xml"
+      },
+      {
+        "source": "/ppt-addin/icon.png",
+        "destination": "/ppt-addin/icon.png"
+      },
+      {
+        "source": "/ppt-addin/icon.svg",
+        "destination": "/ppt-addin/icon.svg"
+      },
+      {
+        "source": "/",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/support",
+        "destination": "/support.html"
+      },
+      {
+        "source": "/support/addin",
+        "destination": "/support-addin.html"
+      },
+      {
+        "source": "/support/addin/**",
+        "destination": "/support-addin.html"
+      },
+      {
+        "source": "/support/app",
+        "destination": "/support-app.html"
+      },
+      {
+        "source": "/support/app/**",
+        "destination": "/support-app.html"
+      },
+      {
+        "source": "/support/**",
+        "destination": "/support.html"
+      },
+      {
+        "source": "/privacy",
+        "destination": "/privacy.html"
+      },
+      {
+        "source": "/privacy/**",
+        "destination": "/privacy.html"
+      },
+      {
+        "source": "/terms",
+        "destination": "/terms.html"
+      },
+      {
+        "source": "/terms/**",
+        "destination": "/terms.html"
+      },
+      {
+        "source": "/vi",
+        "destination": "/vi/index.html"
+      },
+      {
+        "source": "/vi/support",
+        "destination": "/vi/support.html"
+      },
+      {
+        "source": "/vi/support/app",
+        "destination": "/vi/support-app.html"
+      },
+      {
+        "source": "/vi/support/addin",
+        "destination": "/vi/support-addin.html"
+      },
+      {
+        "source": "/vi/support/**",
+        "destination": "/vi/support.html"
+      },
+      {
+        "source": "/vi/support/app/**",
+        "destination": "/vi/support-app.html"
+      },
+      {
+        "source": "/vi/support/addin/**",
+        "destination": "/vi/support-addin.html"
+      },
+      {
+        "source": "/vi/privacy",
+        "destination": "/vi/privacy.html"
+      },
+      {
+        "source": "/vi/privacy/**",
+        "destination": "/vi/privacy.html"
+      },
+      {
+        "source": "/vi/terms",
+        "destination": "/vi/terms.html"
+      },
+      {
+        "source": "/vi/terms/**",
+        "destination": "/vi/terms.html"
+      },
+      {
+        "source": "/vi/**",
+        "destination": "/vi/index.html"
+      },
+      {
+        "source": "/en",
+        "destination": "/en/index.html"
+      },
+      {
+        "source": "/en/support",
+        "destination": "/en/support.html"
+      },
+      {
+        "source": "/en/support/app",
+        "destination": "/en/support-app.html"
+      },
+      {
+        "source": "/en/support/addin",
+        "destination": "/en/support-addin.html"
+      },
+      {
+        "source": "/en/support/**",
+        "destination": "/en/support.html"
+      },
+      {
+        "source": "/en/support/app/**",
+        "destination": "/en/support-app.html"
+      },
+      {
+        "source": "/en/support/addin/**",
+        "destination": "/en/support-addin.html"
+      },
+      {
+        "source": "/en/privacy",
+        "destination": "/en/privacy.html"
+      },
+      {
+        "source": "/en/privacy/**",
+        "destination": "/en/privacy.html"
+      },
+      {
+        "source": "/en/terms",
+        "destination": "/en/terms.html"
+      },
+      {
+        "source": "/en/terms/**",
+        "destination": "/en/terms.html"
+      },
+      {
+        "source": "/en/**",
+        "destination": "/en/index.html"
+      },
+      {
+        "source": "/fr",
+        "destination": "/fr/index.html"
+      },
+      {
+        "source": "/fr/support",
+        "destination": "/fr/support.html"
+      },
+      {
+        "source": "/fr/support/app",
+        "destination": "/fr/support-app.html"
+      },
+      {
+        "source": "/fr/support/addin",
+        "destination": "/fr/support-addin.html"
+      },
+      {
+        "source": "/fr/support/**",
+        "destination": "/fr/support.html"
+      },
+      {
+        "source": "/fr/support/app/**",
+        "destination": "/fr/support-app.html"
+      },
+      {
+        "source": "/fr/support/addin/**",
+        "destination": "/fr/support-addin.html"
+      },
+      {
+        "source": "/fr/privacy",
+        "destination": "/fr/privacy.html"
+      },
+      {
+        "source": "/fr/privacy/**",
+        "destination": "/fr/privacy.html"
+      },
+      {
+        "source": "/fr/terms",
+        "destination": "/fr/terms.html"
+      },
+      {
+        "source": "/fr/terms/**",
+        "destination": "/fr/terms.html"
+      },
+      {
+        "source": "/fr/**",
+        "destination": "/fr/index.html"
+      },
+      {
+        "source": "/es",
+        "destination": "/es/index.html"
+      },
+      {
+        "source": "/es/support",
+        "destination": "/es/support.html"
+      },
+      {
+        "source": "/es/support/app",
+        "destination": "/es/support-app.html"
+      },
+      {
+        "source": "/es/support/addin",
+        "destination": "/es/support-addin.html"
+      },
+      {
+        "source": "/es/support/**",
+        "destination": "/es/support.html"
+      },
+      {
+        "source": "/es/support/app/**",
+        "destination": "/es/support-app.html"
+      },
+      {
+        "source": "/es/support/addin/**",
+        "destination": "/es/support-addin.html"
+      },
+      {
+        "source": "/es/privacy",
+        "destination": "/es/privacy.html"
+      },
+      {
+        "source": "/es/privacy/**",
+        "destination": "/es/privacy.html"
+      },
+      {
+        "source": "/es/terms",
+        "destination": "/es/terms.html"
+      },
+      {
+        "source": "/es/terms/**",
+        "destination": "/es/terms.html"
+      },
+      {
+        "source": "/es/**",
+        "destination": "/es/index.html"
+      },
+      {
+        "source": "/de",
+        "destination": "/de/index.html"
+      },
+      {
+        "source": "/de/support",
+        "destination": "/de/support.html"
+      },
+      {
+        "source": "/de/support/app",
+        "destination": "/de/support-app.html"
+      },
+      {
+        "source": "/de/support/addin",
+        "destination": "/de/support-addin.html"
+      },
+      {
+        "source": "/de/support/**",
+        "destination": "/de/support.html"
+      },
+      {
+        "source": "/de/support/app/**",
+        "destination": "/de/support-app.html"
+      },
+      {
+        "source": "/de/support/addin/**",
+        "destination": "/de/support-addin.html"
+      },
+      {
+        "source": "/de/privacy",
+        "destination": "/de/privacy.html"
+      },
+      {
+        "source": "/de/privacy/**",
+        "destination": "/de/privacy.html"
+      },
+      {
+        "source": "/de/terms",
+        "destination": "/de/terms.html"
+      },
+      {
+        "source": "/de/terms/**",
+        "destination": "/de/terms.html"
+      },
+      {
+        "source": "/de/**",
+        "destination": "/de/index.html"
+      },
+      {
+        "source": "/20.11",
+        "destination": "/20.11.html"
+      },
+      {
+        "source": "/20.11/**",
+        "destination": "/20.11.html"
+      },
+      {
+        "source": "**",
+        "destination": "/firebase_viewer.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/firebase_viewer.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/index.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/support.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/support-addin.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/support-app.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/privacy.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/terms.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/20.11",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/20.11.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/ppt-addin/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/vi",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/vi/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/en",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/en/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/fr",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/fr/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/es",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/es/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/de",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/de/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  }
+}

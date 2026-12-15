@@ -1,0 +1,47 @@
+name: Deploy game site (Firebase Hosting)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/gen_game_site.py"
+      - "tools/gen_part2.py"
+      - "tools/gen_part3.py"
+      - "tools/gen_part4.py"
+      - "tools/gen_part5.py"
+      - "eduplay_studio/eduplay/resources/firebase_hosting/**"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate localized pages + firebase.json
+        run: python tools/gen_part5.py
+
+      - name: Write service account key
+        run: echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > "$RUNNER_TEMP/fb_sa.json"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Deploy to Firebase Hosting
+        working-directory: eduplay_studio/eduplay/resources/firebase_hosting
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/fb_sa.json
+        run: |
+          npx --yes firebase-tools@latest deploy \
+            --only hosting \
+            --project eduplay-game \
+            --non-interactive
+
+      - name: Cleanup
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fb_sa.json"
