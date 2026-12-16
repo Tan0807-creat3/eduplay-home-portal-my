@@ -114,6 +114,7 @@ def head(lang, title, desc, path=""):
 {alts}
 {og}
   <script type="application/ld+json">{jsonld}</script>
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"EduPlay Studio","alternateName":"EduPlay Studio — Chơi game giáo dục trên web","url":"{base}/","inLanguage":"{lang}"}}</script>
   {FAVICON}
   {CSS}
 </head>
