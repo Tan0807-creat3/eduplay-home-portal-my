@@ -102,6 +102,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
+    scripts: [
+      // Fix 2026-12-16: schema WebSite — Google lấy TÊN SITE (hiển thị trên
+      // kết quả tìm kiếm) từ đây trước hết; thiếu nó Google từng đoán sai
+      // thành tên platform cũ ("Lovable").
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "EduPlay Studio",
+          alternateName: "EduPlay Studio — Ứng dụng tạo trò chơi giáo dục",
+          url: "https://eduplay-studio.io.vn/",
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
