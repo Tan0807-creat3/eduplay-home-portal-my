@@ -4,11 +4,9 @@ import type {} from "@tanstack/react-start";
 const BASE_URL = "https://eduplay-studio.io.vn";
 const LANGS = ["vi", "en", "fr", "es", "de"] as const;
 // "" = trang chu ngon ngu, cac trang con dung chung tien to /{lang}
-const PAGES = [
-  { path: "", priority: "1.0", changefreq: "weekly" },
-  { path: "/khaosat", priority: "0.8", changefreq: "monthly" },
-  { path: "/danhgia", priority: "0.7", changefreq: "monthly" },
-] as const;
+// Luu y: khong dua "/khaosat" va "/danhgia" vao sitemap — 2 route khong co
+// tien to ngon ngu (khaosat.tsx / danhgia.tsx) dang dat meta robots noindex.
+const PAGES = [{ path: "", priority: "1.0", changefreq: "weekly" }] as const;
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -23,16 +21,16 @@ export const Route = createFileRoute("/sitemap.xml")({
           const alternates = [
             ...LANGS.map(
               (l) =>
-                `    <xhtml:link rel="alternate" hreflang="${l}" href="${BASE_URL}/${l}${page.path}" />`,
+                `    <xhtml:link rel="alternate" hreflang="${l}" href="${BASE_URL}/${l}${page.path}/" />`,
             ),
-            `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${page.path}" />`,
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${page.path}/" />`,
           ];
 
           for (const lang of LANGS) {
             entries.push(
               [
                 `  <url>`,
-                `    <loc>${BASE_URL}/${lang}${page.path}</loc>`,
+                `    <loc>${BASE_URL}/${lang}${page.path}/</loc>`,
                 `    <lastmod>${lastmod}</lastmod>`,
                 `    <changefreq>${page.changefreq}</changefreq>`,
                 `    <priority>${page.priority}</priority>`,
