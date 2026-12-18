@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 // Tailwind safelist (keep classes generated for dynamic color tokens):
 // bg-brand-purple bg-brand-orange bg-brand-pink bg-brand-green bg-brand-yellow
@@ -21,9 +22,37 @@ const LANG_NAMES: Record<Lang, string> = {
   de: "Deutsch",
 };
 
+function TetRibbon({ lang }: { lang: Lang }) {
+  // Event Tết Đinh Mùi 2027: dải trang trí trên cùng landing (15/12/2026 -
+  // 28/02/2027, Tết 06/02/2027). Kiểm tra ngày ở CLIENT để SSR không lệch.
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    try {
+      const now = new Date();
+      const start = new Date(2026, 11, 15);
+      const end = new Date(2027, 1, 28, 23, 59, 59);
+      setActive(now >= start && now <= end);
+    } catch { setActive(false); }
+  }, []);
+  if (!active) return null;
+  const t = I18N[lang].tet;
+  return (
+    <div className="relative overflow-hidden bg-gradient-to-r from-[#5c0d18] via-[#b3243c] to-[#5c0d18] text-[#FFF7E0]">
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#f5c451] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#f5c451] to-transparent" />
+      <div className="mx-auto max-w-7xl px-6 py-2.5 flex items-center justify-center gap-3 text-sm sm:text-base font-semibold">
+        <span aria-hidden className="text-lg">🏮</span>
+        <span>{t}</span>
+        <span aria-hidden className="text-lg">🏮</span>
+      </div>
+    </div>
+  );
+}
+
 export function Landing({ lang }: { lang: Lang }) {
   return (
     <div className="min-h-screen bg-gradient-hero">
+      <TetRibbon lang={lang} />
       <Nav lang={lang} />
       <Hero lang={lang} />
       <Trusted lang={lang} />
