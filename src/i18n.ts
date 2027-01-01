@@ -204,7 +204,7 @@ const en = {
 export type Dict = typeof en;
 
 const vi: Dict = {
-  tet: "Chúc mừng năm mới Đinh Mùi 2027 — ",
+  tet: "Chúc mừng năm mới Đinh Mùi 2027",
   meta: {
     title: "EduPlay Studio — Ứng dụng tạo trò chơi giáo dục chèn vào PPT",
     desc: "Tải EduPlay Studio — ứng dụng tạo trò chơi giáo dục tương tác trên desktop. Tích hợp AI Edubot, 3 thể loại game, 5 dạng bài tập, xuất web hoặc nhúng vào PowerPoint.",
