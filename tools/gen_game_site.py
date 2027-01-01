@@ -11,7 +11,7 @@ import pathlib
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "eduplay_studio" / "eduplay" / "resources" / "firebase_hosting"
 LANGS = ["vi", "en", "fr", "es", "de"]
-DOWNLOAD_URL = "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0-release/EduPlay-Studio-1.0.0-Official-Setup.exe"
+DOWNLOAD_URL = "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.1-release/EduPlay-Studio-1.0.0-Official-Setup.exe"
 
 # ---------------------------------------------------------------- CSS
 CSS = """<style>
@@ -166,7 +166,7 @@ INDEX = {
  "kicker":"Chơi ngay trên web · Không cần cài đặt",
  "h1":'Trò chơi giáo dục EduPlay — <span class="grad">chơi trên web, đưa vào PowerPoint</span>',
  "p":"Mỗi trò chơi EduPlay sau khi giáo viên xuất bản sẽ có một link công khai — mở trực tiếp trên mọi thiết bị, không cần cài app. Giáo viên muốn tự soạn bài chơi thì tải EduPlay Studio về máy.",
- "note":"Bản cài đặt: <b>EduPlay-Studio-1.0.0-Official-Setup.exe</b> (bản chính thức v1.0.0). Nếu trình duyệt/Windows chặn file lần đầu — chọn <i>Keep / Vẫn chạy</i>; file sạch, có chữ ký số.",
+ "note":"Bản cài đặt: <b>EduPlay-Studio-1.0.0-Official-Setup.exe</b> (bản chính thức v1.0.1). Nếu trình duyệt/Windows chặn file lần đầu — chọn <i>Keep / Vẫn chạy</i>; file sạch, có chữ ký số.",
  "cards":[
   ("🔌","PowerPoint Add-in (HTTPS)","Dùng manifest đã host trên domain này để triển khai qua Microsoft 365 (Centralized Deployment) hoặc cài trực tiếp trong PowerPoint.",
    '<a class="btn secondary" href="/ppt-addin/manifest-taskpane.xml">Manifest Taskpane (XML)</a> <a class="btn ghost" href="/ppt-addin/manifest-content.xml">Manifest Viewer (XML)</a> <a class="btn ghost" href="/{lang}/support/addin">Hướng dẫn cài Add-in</a>'),
@@ -184,7 +184,7 @@ INDEX = {
  "kicker":"Play instantly on the web · No installation",
  "h1":'EduPlay learning games — <span class="grad">play on the web, drop into PowerPoint</span>',
  "p":"Every EduPlay game a teacher publishes gets a public link — it opens directly on any device, no app needed. Teachers who want to author their own games download EduPlay Studio.",
- "note":"Installer: <b>EduPlay-Studio-1.0.0-Official-Setup.exe</b> (official v1.0.0). If your browser/Windows flags the file on first run — choose <i>Keep / Run anyway</i>; the file is clean and digitally signed.",
+ "note":"Installer: <b>EduPlay-Studio-1.0.0-Official-Setup.exe</b> (official v1.0.1). If your browser/Windows flags the file on first run — choose <i>Keep / Run anyway</i>; the file is clean and digitally signed.",
  "cards":[
   ("🔌","PowerPoint add-in (HTTPS)","Use the manifest hosted on this domain to deploy via Microsoft 365 (Centralized Deployment) or install it directly in PowerPoint.",
    '<a class="btn secondary" href="/ppt-addin/manifest-taskpane.xml">Taskpane manifest (XML)</a> <a class="btn ghost" href="/ppt-addin/manifest-content.xml">Viewer manifest (XML)</a> <a class="btn ghost" href="/{lang}/support/addin">Add-in setup guide</a>'),

@@ -10,7 +10,7 @@ import logo from "@/assets/eduplay-icon.png";
 import { I18N, LANGS, type Lang } from "@/i18n";
 
 const DOWNLOAD_URL =
-  "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0-release/EduPlay-Studio-1.0.0-Official-Setup.exe";
+  "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.1-release/EduPlay-Studio-1.0.0-Official-Setup.exe";
 const GITHUB_URL = "https://github.com/Tan0807-creat3/EduPlay-Studio/";
 const WIKI_URL = "https://github.com/Tan0807-creat3/EduPlay-Studio/wiki";
 
@@ -200,7 +200,7 @@ function Hero({ lang }: { lang: Lang }) {
                 <MockTile color="orange" label="PLAY" cta={t.mock.play} icon="▶" />
               </div>
               <div className="mt-6 flex justify-between text-[10px] text-muted-foreground">
-                <span>v1.0.0</span>
+                <span>v1.0.1</span>
                 <span>Build 2026.08</span>
               </div>
             </div>
@@ -658,7 +658,7 @@ function DownloadCTA({ lang }: { lang: Lang }) {
                 </div>
               </div>
               <div className="mt-6 space-y-2 text-sm text-primary-foreground/90">
-                <div className="flex justify-between"><span>{t.rows.ver}</span><span className="font-semibold">v1.0.0</span></div>
+                <div className="flex justify-between"><span>{t.rows.ver}</span><span className="font-semibold">v1.0.1</span></div>
                 <div className="flex justify-between"><span>{t.rows.platform}</span><span className="font-semibold">Windows 10/11</span></div>
                 <div className="flex justify-between"><span>{t.rows.license}</span><span className="font-semibold">PolyForm NC 1.0</span></div>
               </div>

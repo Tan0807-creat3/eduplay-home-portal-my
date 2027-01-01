@@ -66,7 +66,7 @@ export const Route = createFileRoute("/$lang/")({
             description: t.meta.desc,
             url: `${SITE}/${lang}/`,
             downloadUrl:
-              "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.0-release/EduPlay-Studio-1.0.0-Official-Setup.exe",
+              "https://github.com/Tan0807-creat3/EduPlay-Studio/releases/download/v1.0.1-release/EduPlay-Studio-1.0.0-Official-Setup.exe",
           }),
         },
       ],
