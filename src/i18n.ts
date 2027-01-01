@@ -32,7 +32,7 @@ export function langFromNavigator(): Lang {
 }
 
 const en = {
-  tet: "🏮 Happy Lunar New Year 2027 — Year of the Goat (Feb 6, 2027)!",
+  tet: "Happy Lunar New Year 2027 — Year of the Goat (Feb 6, 2027)!",
   meta: {
     title: "EduPlay Studio — Create interactive learning games for PowerPoint",
     desc: "Download EduPlay Studio — the desktop app to create interactive learning games. Built-in Edubot AI, 3 game types, 5 question types, publish to the web or embed into PowerPoint.",
@@ -204,7 +204,7 @@ const en = {
 export type Dict = typeof en;
 
 const vi: Dict = {
-  tet: "🏮 Chúc mừng năm mới Đinh Mùi 2027 — Tết rơi vào ngày 06/02/2027!",
+  tet: "Chúc mừng năm mới Đinh Mùi 2027 — Tết rơi vào ngày 06/02/2027!",
   meta: {
     title: "EduPlay Studio — Ứng dụng tạo trò chơi giáo dục chèn vào PPT",
     desc: "Tải EduPlay Studio — ứng dụng tạo trò chơi giáo dục tương tác trên desktop. Tích hợp AI Edubot, 3 thể loại game, 5 dạng bài tập, xuất web hoặc nhúng vào PowerPoint.",
@@ -372,7 +372,7 @@ const vi: Dict = {
 };
 
 const fr: Dict = {
-  tet: "🏮 Joyeux Nouvel An lunaire 2027 — Année de la Chèvre (6 février) !",
+  tet: "Joyeux Nouvel An lunaire 2027 — Année de la Chèvre (6 février) !",
   meta: {
     title: "EduPlay Studio — Créez des jeux éducatifs interactifs pour PowerPoint",
     desc: "Téléchargez EduPlay Studio — l’application de bureau pour créer des jeux éducatifs interactifs. IA Edubot intégrée, 3 types de jeux, 5 types de questions, publication web ou intégration PowerPoint.",
@@ -540,7 +540,7 @@ const fr: Dict = {
 };
 
 const es: Dict = {
-  tet: "🏮 ¡Feliz Año Nuevo Lunar 2027 — Año de la Cabra (6 de febrero)!",
+  tet: "¡Feliz Año Nuevo Lunar 2027 — Año de la Cabra (6 de febrero)!",
   meta: {
     title: "EduPlay Studio — Crea juegos educativos interactivos para PowerPoint",
     desc: "Descarga EduPlay Studio — la app de escritorio para crear juegos educativos interactivos. Con IA Edubot integrada, 3 tipos de juegos, 5 tipos de preguntas, publicación web o inserción en PowerPoint.",
@@ -708,7 +708,7 @@ const es: Dict = {
 };
 
 const de: Dict = {
-  tet: "🏮 Frohes Mondneujahr 2027 — Jahr der Ziege (6. Februar)!",
+  tet: "Frohes Mondneujahr 2027 — Jahr der Ziege (6. Februar)!",
   meta: {
     title: "EduPlay Studio — Interaktive Lernspiele für PowerPoint erstellen",
     desc: "Laden Sie EduPlay Studio herunter — die Desktop-App zum Erstellen interaktiver Lernspiele. Mit Edubot-KI, 3 Spieltypen, 5 Fragetypen, Web-Veröffentlichung oder PowerPoint-Einbettung.",
